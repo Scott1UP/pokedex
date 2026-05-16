@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+:root {
+  --pokedex-red: #c41e1e;
+  --pokedex-red-dark: #8b0000;
+  --pokedex-red-light: #e74c3c;
+  --pokedex-red-deep: #5a0a0a;
+
+  --pokedex-blue: #4dabf7;
+  --pokedex-blue-bright: #74c0fc;
+  --pokedex-blue-deep: #1971c2;
+
+  --led-red: #ef4444;
+  --led-yellow: #facc15;
+  --led-green: #22c55e;
+
+  --screen-bg: #cfd0c8;
+  --screen-bg-dark: #a8aa9c;
+  --screen-border: #1a1a1a;
+
+  --keypad-blue: #5dade2;
+  --keypad-blue-dark: #3498db;
+
+  --plastic-shine: rgba(255, 255, 255, 0.18);
+  --plastic-shadow: rgba(0, 0, 0, 0.35);
+}
+
+@theme inline {
+  --color-pokedex-red: var(--pokedex-red);
+  --color-pokedex-red-dark: var(--pokedex-red-dark);
+  --color-pokedex-red-light: var(--pokedex-red-light);
+  --color-pokedex-red-deep: var(--pokedex-red-deep);
+  --color-pokedex-blue: var(--pokedex-blue);
+  --color-pokedex-blue-bright: var(--pokedex-blue-bright);
+  --color-pokedex-blue-deep: var(--pokedex-blue-deep);
+  --color-led-red: var(--led-red);
+  --color-led-yellow: var(--led-yellow);
+  --color-led-green: var(--led-green);
+  --color-screen-bg: var(--screen-bg);
+  --color-screen-bg-dark: var(--screen-bg-dark);
+  --color-screen-border: var(--screen-border);
+  --color-keypad-blue: var(--keypad-blue);
+  --color-keypad-blue-dark: var(--keypad-blue-dark);
+  --font-sans: var(--font-geist-sans);
+  --font-pixel: var(--font-press-start);
+  --font-lcd: var(--font-vt323);
+}
+
+html,
+body {
+  height: 100%;
+  overscroll-behavior: none;
+}
+
+body {
+  background: #0a0a0a;
+  color: #f5f5f5;
+  font-family: var(--font-press-start), ui-monospace, monospace;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  /* Press Start 2P is a wide glyph; tighten letter spacing slightly so things fit. */
+  letter-spacing: 0.01em;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+.pokedex-red-plastic {
+  /* Bright hard injection-moulded plastic. Layers, top to bottom:
+     1. Fine fractal-noise grain (SVG data URI) — subtle plastic texture
+     2. Soft top-edge sheen — a flash of brightness, not a metallic sweep
+     3. Flat base red — a narrow range so the surface reads as uniform */
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.18 0 0 0 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),
+    radial-gradient(ellipse 80% 30% at 50% -5%, rgba(255, 255, 255, 0.32) 0%, transparent 75%),
+    linear-gradient(168deg, #ff4848 0%, #ee2828 55%, #d01a1a 100%);
+  background-size: 180px 180px, 100% 100%, 100% 100%;
+  background-repeat: repeat, no-repeat, no-repeat;
+}
+
+/* Chiseled plastic bevel on the chassis edges — bright on top-left,
+   dark on bottom-right, simulating an injection-moulded plastic lip. */
+.pokedex-bevel {
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.55),
+    inset 0 6px 6px -3px rgba(255, 255, 255, 0.25),
+    inset 3px 0 0 rgba(255, 255, 255, 0.22),
+    inset 6px 0 6px -3px rgba(255, 255, 255, 0.12),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.55),
+    inset 0 -8px 8px -3px rgba(0, 0, 0, 0.3),
+    inset -3px 0 0 rgba(0, 0, 0, 0.35),
+    inset -6px 0 6px -3px rgba(0, 0, 0, 0.18);
+}
+
+.pokedex-blue-plastic {
+  background:
+    radial-gradient(ellipse at 25% 15%, var(--plastic-shine) 0%, transparent 45%),
+    linear-gradient(170deg, var(--keypad-blue) 0%, var(--keypad-blue-dark) 100%);
+}
+
+.screen-bezel {
+  background: linear-gradient(170deg, #2a2a2a 0%, #0d0d0d 100%);
+}
+
+.screen-white-frame {
+  background: linear-gradient(170deg, #ffffff 0%, #e8e8e8 60%, #d4d4d4 100%);
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  /* Beveled lip — soft white top-left, gray bottom-right + outer drop. */
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.95),
+    inset 0 5px 5px -2px rgba(255, 255, 255, 0.55),
+    inset 2px 0 0 rgba(255, 255, 255, 0.7),
+    inset 5px 0 5px -2px rgba(255, 255, 255, 0.35),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.22),
+    inset 0 -6px 6px -2px rgba(0, 0, 0, 0.12),
+    inset -2px 0 0 rgba(0, 0, 0, 0.16),
+    inset -6px 0 6px -2px rgba(0, 0, 0, 0.08),
+    0 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+.led-dot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+}
+
+.screen-lcd {
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.25) 0%, transparent 50%),
+    linear-gradient(170deg, var(--screen-bg) 0%, var(--screen-bg-dark) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
